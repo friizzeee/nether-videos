@@ -3,10 +3,11 @@ name: Publier les vidéos
 # Les vidéos ne sont pas dans le dépôt (GitHub refuse les fichiers de plus de 100 Mo) : elles sont rangées dans la
 # release « videos ». À chaque lancement, elles sont téléchargées puis publiées sur GitHub Pages avec index.html,
 # à l'adresse https://friizzeee.github.io/nether-videos/ (limite de GitHub Pages : 1 Go par site).
-# Se lance à la publication de la release, ou à la main après un « gh release upload … --clobber » (voir le README).
+# Se lance à chaque push sur main, ou à la main après un « gh release upload … --clobber » (voir le README).
+# Pas sur la release elle-même : l'environnement github-pages n'accepte que la branche main, pas un tag.
 on:
-  release:
-    types: [published]
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
